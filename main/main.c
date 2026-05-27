@@ -4,6 +4,7 @@
 #include "led_strip.h"
 #include "task_a.h"
 #include "task_b.h"
+#include "task_c.h"
 #include "../components/shared_types.h"
 
 #define LED_GPIO 45
@@ -46,7 +47,14 @@ void app_main(void) {
     static task_b_params_t task_b_params = {0};
     task_b_params.cola = cola;
 
-    // 6. Crear las tareas
+    // 6. Armar los parámetros para TASK C
+    static task_c_params_t task_c_params = {0};
+    task_c_params.cola         = cola;
+    task_c_params.mutex        = color_mutex;
+    task_c_params.color_actual = &color_actual;
+
+    // 7. Crear las tareas
     task_a_start(&task_a_params);
     task_b_start(&task_b_params);
+    task_c_start(&task_c_params);
 }
